@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>劍走偏鋒　｜　招式對照</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' wss://0.peerjs.com https://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/svg+xml" href="./seal.svg">
+<style>
+:root{--ink:#172927;--red:#a03523;--line:#c9bcaa;--sub:#635f51;--paper:#f7f3e8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 56% 43%,#fffdf7,#f3efe4 70%,#ece7db);background-attachment:fixed;min-height:100vh;color:var(--ink);font:15px/1.6 "Microsoft JhengHei","PingFang TC",sans-serif}
+main{width:min(94%,1360px);margin:auto;padding:clamp(20px,5.2vh,70px) 0 26px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:0 1px 16px}
+h1{display:flex;align-items:center;gap:.42em;margin:0;font:700 clamp(32px,3.3vw,52px)/1.2 DFKai-SB,KaiTi,"Noto Serif TC",serif;letter-spacing:.08em}
+h1 i{display:inline-block;font:normal 700 .36em/1 DFKai-SB,kaiTi,serif;letter-spacing:.04em;color:#fff8df;padding:6px 4px;background:var(--red);border:1px solid var(--red);border-radius:2px;box-shadow:inset 0 0 0 1px #f6dec8;writing-mode:vertical-rl;transform:rotate(3deg)}
+header span{font-weight:600;letter-spacing:.18em;color:var(--sub)}
+button,input{font:inherit}
+button{background:transparent;color:inherit;border:0;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+button:hover{color:var(--red);background:#9837130b}
+nav{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:21px;gap:0}
+nav button{padding:13px 4px;font-size:16px;font-weight:700;letter-spacing:.04em;position:relative}
+nav button:before{content:attr(data-step);font:bold 14px Georgia;color:#8d806e;margin-right:12px;}
+nav button+button:after{content:"";position:absolute;left:0;top:26%;height:48%;border-left:1px solid var(--line)}
+nav [aria-pressed=true]{background:var(--ink);color:#fff8e9}
+nav [aria-pressed=true]:before{color:#dcb981}
+nav [aria-pressed=true]:after,nav [aria-pressed=true]+button:after{display:none}
+#pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#b7ac99;border:1px solid #c2b39d;box-shadow:0 6px 20px #302c1e0a}
+figure{position:relative;min-width:0;margin:0;overflow:hidden}
+figcaption{position:absolute;top:15px;left:17px;padding:4px 15px;font-weight:700;background:var(--ink);color:#fffbed;border-radius:2px;letter-spacing:.13em}
+figcaption.proposal{background:var(--red)}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#f4eee3}
+#bar{position:relative;height:22px;display:grid;align-items:center;cursor:pointer;margin-top:21px}
+#track{height:4px;background:linear-gradient(to right,var(--red) var(--done),#d6cebc var(--done));border-radius:4px}
+input[type=range]{position:absolute;width:100%;cursor:ew-resize;accent-color:var(--red);margin:0;opacity:0;height:30px;z-index:3}
+#bar:focus-within #handle{outline:2px solid var(--red);outline-offset:3px}
+#handle{background:var(--red);border-radius:100%;height:15px;width:15px;position:absolute;top:50%;transform:translate(-50%,-50%);left:var(--done);border:2px solid var(--paper);box-shadow:0 0 0 1px #933722}
+#tags i{position:absolute;top:7px;width:8px;height:8px;background:#b68231;border:1px solid #fff7df;transform:translateX(-50%) rotate(45deg)}
+.controls{margin:12px 0 23px}
+.cluster{display:flex;align-items:center;gap:9px}
+.cluster button{font-weight:700;min-height:40px;border:1px solid #bdb19d;padding:4px 14px;border-radius:4px}
+.cluster #play{background:var(--ink);color:white;border-color:var(--ink);display:flex;align-items:center;gap:9px;justify-content:center;min-width:88px}
+#play span{font-size:12px}
+#frame{font:14px monospace;letter-spacing:.03em;margin:0 10px;color:var(--sub);font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:0;border-radius:4px;overflow:hidden;border:1px solid #bdb19d}
+.speed button{border:0;border-radius:0;padding:4px 12px;min-height:38px;font-variant-numeric:tabular-nums}
+.speed button[aria-pressed=true]{color:#fff8e7;background:var(--ink)}
+#fx:before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;background:none;box-shadow:0 0 0 1px #9b8d76;border:2px solid var(--paper)}
+#fx[aria-pressed="true"]:before{background:var(--red)}
+aside{padding:14px 17px 14px 20px;font-size:17px;background:#ebe5d6;border-left:3px solid var(--red)}
+aside b{margin-right:.95em;color:var(--red)}
+footer{font-size:13px;color:var(--sub);margin-top:19px}
+@media(max-width:970px){
+ .cluster{gap:6px}.cluster button{padding:5px 10px}#frame{margin:0 4px}
+ nav button{font-size:14px}nav button:before{margin-right:6px}figcaption{left:10px;top:9px;font-size:13px}
+}
+@media(max-width:765px) and (orientation:portrait){
+ main{width:94%;padding:14px 0}header{padding-bottom:10px}h1{font-size:28px}header span{font-size:12px;letter-spacing:.06em}
+ nav{margin-bottom:12px}nav button{font-size:13px;letter-spacing:0;padding:9px 1px}
+ nav button:before{display:none}
+ #pair{grid-template-columns:1fr}
+ figcaption{padding:2px 9px;font-size:12px;top:8px;left:8px}
+ #bar{margin:11px 4px 0}
+ .controls{display:grid;gap:9px;margin:8px 0 12px}
+ .controls .cluster,.controls{width:100%}
+ .cluster{justify-content:space-between}
+ .cluster button{min-height:35px;font-size:14px}
+ #frame{font-size:12px;margin-left:auto}.cluster #play{min-width:70px}
+ .speed button{min-height:34px;padding:5px 11px}
+ aside{font-size:14px;padding:10px 11px}footer{font-size:12px;display:block;margin:12px 3px}
+ footer span:last-child{display:none}
+}
+@media(max-height:530px) and (orientation:landscape){
+ main{padding-top:7px}header,footer{display:none}nav{margin-bottom:7px}nav button{font-size:13px;padding:5px}
+ #bar{margin-top:4px}.controls{margin:1px 0 7px}.cluster button{min-height:32px;font-size:13px;padding:3px 9px}.cluster{gap:6px}.speed button{min-height:30px}#frame{font-size:12px}aside{font-size:14px;padding:7px}
+}
+#next{cursor:grab;touch-action:pan-y}
+#next:active{cursor:grabbing}
+figcaption{pointer-events:none}
+#failure{position:absolute;inset:40% 8% auto;text-align:center;font-size:17px;color:var(--red)}
+.back{font-weight:bold;color:var(--ink);text-decoration:none;letter-spacing:.12em;border-bottom:1px solid var(--red)}
+#camera{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:12px;color:var(--sub);font-size:14px}
+#camera input{position:static;opacity:1;max-width:140px;height:20px}
+#degrees{width:43px;color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+#camera button{color:var(--red);font-weight:700;padding:0 4px}
+#bar{margin-top:12px}
+#discuss{line-height:1.6}
+@media(max-width:780px){#camera{font-size:13px;gap:8px}#camera input{max-width:25vw}#degrees{width:34px}}
+@media(max-width:580px){#camera{justify-content:space-between;gap:3px}.back{font-size:13px} #camera input{width:24vw} #discuss{font-size:14px} .cluster button{padding:4px 7px} nav button{font-size:12px}}
+@media(max-width:375px){.cluster button{padding:3px 6px;font-size:13px}.speed button{padding:4px 8px}}
+@media(max-height:530px) and (orientation:landscape){#camera{margin-top:5px}#bar{margin-top:2px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>劍走偏鋒<i>演武</i></h1><a href="./" class="back">進入遊戲 ↗</a></header>
+<nav aria-label="選擇演武片段" id="tabs"></nav>
+<div id="pair">
+<figure><canvas width="1280" height="720" aria-label="原版 2D 演出" id="prev"></canvas><figcaption>原版 2D</figcaption></figure>
+<figure><canvas width="1280" height="720" aria-label="立體演出，可左右拖曳轉動鏡頭" id="next"></canvas><figcaption class="proposal">2.5D</figcaption><span id="failure" role="status" hidden></span></figure>
+</div>
+<div id="camera"><label for="yaw">拖曳立體畫面轉動鏡頭</label><input type="range" id="yaw" min="-60" max="60" step="1" value="18" aria-label="立體鏡頭角度"><output id="degrees" for="yaw">18°</output><button id="reset">回正</button></div>
+<div id="bar"><div id="track"><div id="tags"></div><div id="handle"></div></div><input id="seek" type="range" min="0" max="90" value="0" step="1" aria-label="逐格檢視"></div>
+<div class="row controls">
+ <div class="cluster"><button id="play">播放</button><button id="contact">跳到命中</button><span id="frame"></span></div>
+ <div class="cluster"><button id="fx" aria-pressed="true">顯示特效</button><div class="speed" role="group" aria-label="播放速度"><button data-rate=".25">¼ 倍</button><button data-rate=".5">半速</button><button data-rate="1">原速</button></div></div>
+</div>
+<aside><b id="name"></b><span id="discuss"></span></aside>
+<footer><span>兩邊共用同一場對戰紀錄。金色標記是實際接觸的時間。</span><span>空白鍵播放或暫停　← → 逐格看</span></footer>
+</main>
+<script type="module" src="./study-L53IECWF.js"></script>
+</body>
+</html>
